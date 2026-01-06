@@ -48,6 +48,7 @@ func (n *NodeRealWorker) Start(ctx context.Context) error {
 
 	if err != nil {
 		log.Err(err).Msg("failed to subscrive the new head")
+		return err
 	}
 
 	defer sub.Unsubscribe()

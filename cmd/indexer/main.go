@@ -1,4 +1,4 @@
-package indexer
+package main
 
 import (
 	"gin-eth-indexer/pkg/logger"
