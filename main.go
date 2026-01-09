@@ -20,7 +20,7 @@ import (
 func main() {
 	err := godotenv.Load()
 	if err != nil {
-		log.Fatal().Err(err).Msg("Error loading .env file")
+		log.Info().Msg("env file not found, reading envs from system")
 	}
 
 	wsUrl := os.Getenv("NODEREAL_WS_ENDPOINT")
@@ -57,8 +57,8 @@ func main() {
 	txApi := router.Group("/api/tx")
 
 	{
-		txApi.GET("hash", txHandler.GetTransactionByHash)
-		txApi.GET("latest100", txHandler.ListLatest100)
+		txApi.GET("/:hash", txHandler.GetTransactionByHash)
+		txApi.GET("/latest100", txHandler.ListLatest100)
 	}
 
 	port := os.Getenv("PORT")
