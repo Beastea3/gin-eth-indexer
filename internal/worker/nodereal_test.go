@@ -3,6 +3,7 @@ package worker
 import (
 	"context"
 	"gin-eth-indexer/pkg/logger"
+	"math/big"
 	"os"
 	"testing"
 	"time"
@@ -14,7 +15,7 @@ func TestNodeRealWorker(t *testing.T) {
 	logger.Init(true)
 
 	wsUrl := os.Getenv("NODEREAL_WS_ENDPOINT")
-	if wsUrl == ""
+	if wsUrl == "" {
 		log.Fatal().Msg("Nodereal endpoint not found")
 		t.Skip()
 	}
@@ -22,11 +23,10 @@ func TestNodeRealWorker(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
-	noderealWorker, err := NewNodeRealWorker(wsUrl)
+	noderealWorker, err := NewNodeRealWorker(wsUrl, big.NewInt(1), nil)
 	if err != nil {
 		t.Skip("Failed to create worker")
 	}
 
 	noderealWorker.Start(ctx)
-	defer noderealWorker.Close(ctx)
 }
