@@ -15,8 +15,8 @@ func TestNodeRealWorker(t *testing.T) {
 	logger.Init(true)
 
 	wsUrl := os.Getenv("NODEREAL_WS_ENDPOINT")
-	if wsUrl == "" {
-		log.Fatal().Msg("Nodereal endpoint not foud")
+	if wsUrl == ""
+		log.Fatal().Msg("Nodereal endpoint not found")
 		t.Skip()
 	}
 
